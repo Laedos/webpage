@@ -13,3 +13,8 @@ Thumbs.db
 
 # Hallmark design-run records
 .hallmark/
+
+# Local tools, secrets and logs
+node_modules/
+.env
+*.log
