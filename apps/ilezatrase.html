@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IleZaTrasę | SB Dev Works</title>
+  <meta name="description" content="IleZaTrasę: See what a trip across Poland really costs by car: fuel or charging, motorway tolls and parking." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://sbdevworks.com/apps/ilezatrase.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SB Dev Works" />
+  <meta property="og:title" content="IleZaTrasę | SB Dev Works" />
+  <meta property="og:description" content="IleZaTrasę: See what a trip across Poland really costs by car: fuel or charging, motorway tolls and parking." />
+  <meta property="og:url" content="https://sbdevworks.com/apps/ilezatrase.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="../assets/logo-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,400..700&display=swap" />
+  <link rel="stylesheet" href="../styles.css?v=2026-11-19c" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <img src="../assets/logo-64.png" alt="" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">SB Dev Works</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../#projects">Projects</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <a href="../#projects" class="back-link">&larr; All projects</a>
+
+      <section class="detail-hero">
+        <div class="status-pill dev">In development</div>
+        <h1>IleZaTrasę</h1>
+        <p class="detail-tagline">See what a trip across Poland really costs by car: fuel or charging, motorway tolls and parking.</p>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">Ktor</span>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Overview</h2>
+        <p>IleZaTrasę ("how much for the route") answers a simple question: what will this trip cost? Pick where you start and where you are going on a map, describe your car, and compare the routes side by side.</p>
+        <p>I am building it in phases. The car comes first; trains, buses and planes follow, so the app can tell you which way of travelling is cheapest for your trip.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Key features</h2>
+        <ul class="feature-list">
+          <li>Pick start and destination on a Google map, with alternative routes</li>
+          <li>Petrol, diesel, LPG, hybrid and electric cars</li>
+          <li>Separate consumption for city, country roads and motorways</li>
+          <li>Motorway tolls worked out for the route, plus a toll-free variant</li>
+          <li>Current fuel and charging prices, which you can override</li>
+          <li>Cost per person and for a return trip, with optional parking</li>
+          <li>What the trip costs you today, or the full cost including wear and depreciation</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h2>Built with</h2>
+        <dl class="built-with">
+          <div><dt>Web app</dt><dd>React, TypeScript, Vite, TanStack Query, Tailwind CSS, Google Maps</dd></div>
+          <div><dt>Server</dt><dd>Kotlin, Ktor, Exposed, Flyway, PostgreSQL, Google Routes API</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> SB Dev Works</p>
+    </div>
+  </footer>
+
+  <script src="../year.js"></script>
+</body>
+</html>

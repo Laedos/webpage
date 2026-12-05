@@ -111,4 +111,14 @@ const PROJECTS = [
     image: "assets/shots/brownmap-1.jpg",
     imageTall: true,
   },
+  {
+    name: "IleZaTrasę",
+    slug: "ilezatrase",
+    status: "In development",
+    statusClass: "dev",
+    blurb: "See what a trip across Poland really costs by car: fuel or charging, motorway tolls and parking.",
+    tags: ["React","TypeScript","Kotlin","Ktor"],
+    image: null,
+    imageTall: false,
+  },
 ];
