@@ -114,9 +114,9 @@ const PROJECTS = [
   {
     name: "IleZaTrasę",
     slug: "ilezatrase",
-    status: "In development",
-    statusClass: "dev",
-    blurb: "See what a trip across Poland really costs by car: fuel or charging, motorway tolls and parking.",
+    status: "Live",
+    statusClass: "live",
+    blurb: "See what a trip across Poland really costs by car or by train: fuel or charging, motorway tolls, parking and tickets.",
     tags: ["React","TypeScript","Kotlin","Ktor"],
     image: null,
     imageTall: false,
