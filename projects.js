@@ -112,13 +112,13 @@ const PROJECTS = [
     imageTall: true,
   },
   {
-    name: "IleZaTrasę",
-    slug: "ilezatrase",
+    name: "CzymTaniej",
+    slug: "czymtaniej",
     status: "Live",
     statusClass: "live",
     blurb: "See what a trip across Poland really costs by car or by train: fuel or charging, motorway tolls, parking and tickets.",
     tags: ["React","TypeScript","Kotlin","Ktor"],
-    image: "assets/shots/ilezatrase-1.jpg",
+    image: "assets/shots/czymtaniej-1.jpg",
     imageTall: false,
   },
 ];
