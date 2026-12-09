@@ -25,6 +25,7 @@ generated).
   and let `script.js` render it.
 - Every entry in `PROJECTS` needs a matching `apps/<slug>.html` (the card links to
   `apps/${slug}.html` unconditionally) — adding one without the other leaves a dead link.
+- SEO work follows `docs/SEO-PLAN.md`; keep its status line current.
 - `sitemap.xml` lists the homepage and every `apps/<slug>.html` by its canonical URL. Adding,
   renaming or removing a page updates it too.
 - Links back to the homepage use `../` (or `../#section`), never `../index.html`: Google indexes
