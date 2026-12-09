@@ -372,6 +372,10 @@ a:active {
   font-stretch: var(--stretch-display);
 }
 
+.contact-alt {
+  color: var(--color-ink-2);
+}
+
 .copy {
   display: inline-grid;
   place-items: center;

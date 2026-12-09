@@ -22,6 +22,16 @@ const PROJECTS = [
     imageTall: false,
   },
   {
+    name: "CzymTaniej",
+    slug: "czymtaniej",
+    status: "Live",
+    statusClass: "live",
+    blurb: "See what a trip across Poland really costs by car or by train: fuel or charging, motorway tolls, parking and tickets.",
+    tags: ["React","TypeScript","Kotlin","Ktor"],
+    image: "assets/shots/czymtaniej-1.jpg",
+    imageTall: false,
+  },
+  {
     name: "Zium",
     slug: "zium",
     status: "Live",
@@ -100,16 +110,6 @@ const PROJECTS = [
     tags: ["React Native","Expo","Kotlin","Ktor"],
     image: "assets/shots/brownmap-1.jpg",
     imageTall: true,
-  },
-  {
-    name: "CzymTaniej",
-    slug: "czymtaniej",
-    status: "Live",
-    statusClass: "live",
-    blurb: "See what a trip across Poland really costs by car or by train: fuel or charging, motorway tolls, parking and tickets.",
-    tags: ["React","TypeScript","Kotlin","Ktor"],
-    image: "assets/shots/czymtaniej-1.jpg",
-    imageTall: false,
   },
   {
     name: "Arcade",
