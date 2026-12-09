@@ -19,15 +19,22 @@ generated).
 
 - No build step and no dependencies are the point — don't introduce a bundler, framework, or
   package.json for this project. If it ever needs one, that's a bigger decision than an
-  incidental refactor.
-- `projects.js` is the single source of truth for the homepage project grid — never hand-edit the
-  generated `#project-grid` DOM structure in `index.html`; add/edit an entry in `PROJECTS` instead
-  and let `script.js` render it.
+  incidental refactor. The one exception is `tools/render-projects.mjs` (plain Node, no
+  dependencies, run by hand), so crawlers that don't run JavaScript still see the apps.
+- `projects.js` is the single source of truth for the homepage project grid. Never hand-edit the
+  rows between the `projects:start`/`projects:end` markers in `index.html`; edit `PROJECTS`, then
+  run `node tools/render-projects.mjs`. The Jenkins job runs it with `--check` and fails while the
+  rows are stale.
 - Every entry in `PROJECTS` needs a matching `apps/<slug>.html` (the card links to
   `apps/${slug}.html` unconditionally) — adding one without the other leaves a dead link.
 - SEO work follows `docs/SEO-PLAN.md`; keep its status line current.
-- `sitemap.xml` lists the homepage and every `apps/<slug>.html` by its canonical URL. Adding,
-  renaming or removing a page updates it too.
+- `sitemap.xml` lists the homepage and every indexable `apps/<slug>.html` by its canonical URL,
+  each with a `lastmod` of the day its content last changed (not a restyle). Adding, renaming,
+  removing or rewriting a page updates it too.
+- `404.html` is served by GitHub Pages for any missing path, at any depth, so it uses root-absolute
+  links (`/styles.css`). `favicon.ico` and `apple-touch-icon.png` sit in the root.
+- The font (Martian Mono, OFL) is self-hosted in `assets/fonts/` with `@font-face` in `tokens.css`;
+  every page preloads the latin file. No Google Fonts requests.
 - Links back to the homepage use `../` (or `../#section`), never `../index.html`: Google indexes
   `/index.html` as a duplicate of `/` and reports it in Search Console.
 - `apps/*.html` pages are static copies of each other's structure (status, title, tagline, tags,
@@ -39,7 +46,7 @@ generated).
 - The design is a Hallmark redesign (Terminal theme, 2026-11-19): every colour and font goes
   through `tokens.css`; never a literal colour or `font-family` in `styles.css`. The run records sit
   in the git-ignored `.hallmark/`.
-- `styles.css`, `projects.js`, `script.js`, `logo-glyphs.js` and `logo-art.js` are linked with a `?v=<date>` query (and `styles.css` imports `tokens.css`/`base.css` with the same one) because GitHub
+- `styles.css`, `script.js`, `logo-glyphs.js` and `logo-art.js` are linked with a `?v=<date>` query (and `styles.css` imports `tokens.css`/`base.css` with the same one) because GitHub
   Pages lets browsers cache them for 10 minutes. Changing one of them bumps that date everywhere
   it's linked (`index.html` and every `apps/*.html`), or visitors see the old version.
 - `styles.css` is shared by every page (homepage + all `apps/*.html`) — a class added for one page

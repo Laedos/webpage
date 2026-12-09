@@ -11,7 +11,8 @@ don't introduce a bundler, framework, or `package.json` for this project.
 index.html    page structure
 styles.css    all styling (shared by the homepage and app detail pages)
 projects.js   portfolio data (edit this to add/remove projects)
-script.js     renders the project cards on the homepage
+tools/render-projects.mjs  writes the homepage project rows from projects.js into index.html
+script.js     the email copy button
 year.js       footer year, shared by every page
 assets/       logo.png (SB Dev Works logo)
 apps/         one detail page per project (apps/<slug>.html)
@@ -24,8 +25,8 @@ See `README.md` for the up-to-date version of this table and the "Adding a proje
 - No build step and no dependencies are the point of this repo — don't add one for an
   incidental change.
 - `projects.js` is the single source of truth for the homepage project grid — never hand-edit
-  the generated `#project-grid` DOM in `index.html`; add/edit an entry in `PROJECTS` and let
-  `script.js` render it.
+  the rows between the `projects:start`/`projects:end` markers in `index.html`; edit `PROJECTS`
+  and run `node tools/render-projects.mjs`.
 - Every entry in `PROJECTS` needs a matching `apps/<slug>.html` — the card links to
   `apps/${slug}.html` unconditionally, so adding one without the other leaves a dead link.
 - `apps/*.html` pages are static copies of each other's structure (title, tagline, overview,

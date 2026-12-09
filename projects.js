@@ -1,6 +1,8 @@
-// Portfolio data, rendered into the homepage grid by script.js. To add a project:
+// Portfolio data. tools/render-projects.mjs writes the homepage rows from it into index.html as
+// static HTML; no page loads this file. To add a project:
 //   1. add an object below
 //   2. create apps/<slug>.html for its detail page, with the same structure as the others
+//   3. run `node tools/render-projects.mjs` (Jenkins fails while index.html is out of date)
 //
 // name:        project name
 // slug:        detail page filename (apps/<slug>.html) and screenshot prefix (assets/shots/<slug>-N.png)

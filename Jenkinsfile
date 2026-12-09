@@ -1,7 +1,7 @@
 @Library('ci-shared-library') _
 
 // No build/test tooling exists in this repo (plain HTML/CSS/JS, no package.json, no build step —
-// see CLAUDE.md). Sonar's JS/HTML/CSS analyzers work against raw source with zero project config,
+// see CLAUDE.md). The one check is that the static homepage rows still match projects.js. Sonar's JS/HTML/CSS analyzers work against raw source with zero project config,
 // so this pipeline is analysis-only: no install/lint/test/build stage, nothing for
 // publishJUnitResults to report.
 //
@@ -26,6 +26,15 @@ pipeline {
         CACHE_KEY = "${env.JOB_NAME}".replaceAll(/[^a-zA-Z0-9_.-]/, '-')
     }
     stages {
+        stage('Homepage rows match projects.js') {
+            steps {
+                script {
+                    docker.image('node:22-bookworm-slim').inside(ciMemoryLimit('512m')) {
+                        sh 'node tools/render-projects.mjs --check'
+                    }
+                }
+            }
+        }
         stage('Analyze') {
             steps {
                 script {

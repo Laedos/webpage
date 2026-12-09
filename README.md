@@ -11,12 +11,16 @@ styles.css    all styling (shared by the homepage and app detail pages); imports
 tokens.css    colours, type, spacing (the Terminal theme: Martian Mono on blue-black, the logo blue as the accent)
 base.css      base element rules
 projects.js   portfolio data (edit this to add/remove projects)
-script.js     renders the homepage: Live apps as full rows, the rest hidden
+tools/render-projects.mjs  writes the Live apps from projects.js into index.html as static rows
+script.js     the email copy button
+404.html      the page GitHub Pages serves for a missing path
+favicon.ico, apple-touch-icon.png  icons browsers look for in the root
 logo-glyphs.js  the logo as a grid of brightness levels, generated from assets/logo.png
 logo-art.js   draws that grid on the hero canvas (the <pre> in index.html is the no-script copy)
 year.js       footer year, shared by every page
 assets/       logo.png (source), logo-64.png / logo-176.png (sizes the pages use),
-              social.png (link-preview image), shots/<slug>-N.png (project screenshots)
+              social.png (link-preview image), shots/<slug>-N.png (project screenshots),
+              fonts/ (Martian Mono, self-hosted, OFL)
 apps/         one detail page per project (apps/<slug>.html)
 sitemap.xml   canonical URL of every page, for search engines
 robots.txt    points crawlers at the sitemap
@@ -42,10 +46,11 @@ robots.txt    points crawlers at the sitemap
    tags, screenshots, overview, features, and "Built with" sections. Point its Open Graph tags at
    the new page and its first screenshot. See CLAUDE.md's "Content conventions" for the rules.
 
-3. Add the page's canonical URL to `sitemap.xml`.
+3. Add the page's canonical URL to `sitemap.xml` with today's date as `lastmod`.
+4. Run `node tools/render-projects.mjs` to rewrite the homepage rows. Jenkins fails while
+   they don't match `projects.js`.
 
-The homepage card is generated automatically from `projects.js` and links to
-`apps/<slug>.html`.
+Each homepage row comes from `projects.js` and links to `apps/<slug>.html`.
 
 ## Contact info
 

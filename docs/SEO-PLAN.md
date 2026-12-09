@@ -1,7 +1,7 @@
-# SEO plan: sbdevworks.com
+# SEO plan: sbdevworks.com Done | Done | Done (Organization, no Person) | Done (ico + apple-touch; no SVG, the logo is a bitmap) | Done | Done | Done | Done | Open |
 
-Status (2026-12-09): plan written, nothing built yet. Phase 1 waits for the owner's go; the
-open questions under "Owner decisions" come first.
+Status (2026-12-09): Phase 1 T1–T8 built and committed, not yet pushed or deployed. T9
+(measuring) is open because the keyless PageSpeed quota was used up. Phase 2 waits for the owner.
 
 ## Goal
 
@@ -76,17 +76,17 @@ and shows them running in production, not in a slide deck.
 
 ## Phase 1: technical foundation (code, Claude builds)
 
-| # | Fix | Files |
-|---|---|---|
-| T1 | Put the Live project rows in the static HTML of `index.html`. The rows still come from `projects.js`: a dependency-free `tools/render-projects.mjs`, run by hand after editing `projects.js`, writes them between two markers in `index.html`, and the Jenkins job fails if they are stale. `script.js` stops rendering the rows. This bends the "no build step" and "never hand-edit `#project-grid`" rules in `CLAUDE.md`, so it waits for the owner (decision 4). | `index.html`, `script.js`, `projects.js`, `Jenkinsfile` |
-| T2 | Homepage title and description built around what the site offers, brand last. Draft: "App developer: Kotlin, React and mobile apps \| SB Dev Works" (about 58 characters); the description names the live apps. App page titles stay as they are. | `index.html` |
-| T3 | Organization JSON-LD on the homepage: name, url, logo, email, `sameAs` LinkedIn. No GitHub: `CLAUDE.md` says no GitHub link while the repos are private. A Person block only if the owner agrees to put their name on the site (see Owner decisions). | `index.html` |
-| T4 | `/favicon.ico` (32 px), `apple-touch-icon.png` (180 px) and `favicon.svg` rendered from the logo with Playwright, linked from every page. | root, `index.html`, `apps/*.html` |
-| T5 | Our own `404.html` in the site's style, with links home and to the projects. GitHub Pages serves it for any missing path. | `404.html` |
-| T6 | `lastmod` in the sitemap, set from the date each page's content really changed. | `sitemap.xml`, `CLAUDE.md` (rule: update `lastmod` when a page changes) |
-| T7 | `width`/`height` on every screenshot `<img>` in the app pages. | `apps/*.html` |
-| T8 | Host Martian Mono ourselves (woff2 subset, `font-display: swap`, preload) instead of Google Fonts. This also stops a third-party request on every visit. | `assets/fonts/`, `styles.css`, all heads |
-| T9 | Measure with PageSpeed or local Lighthouse before and after T8. | — |
+| # | Fix | Files | Status |
+|---|---|---|---|
+| T1 | Put the Live project rows in the static HTML of `index.html`. The rows still come from `projects.js`: a dependency-free `tools/render-projects.mjs`, run by hand after editing `projects.js`, writes them between two markers in `index.html`, and the Jenkins job fails if they are stale. `script.js` stops rendering the rows. `CLAUDE.md` names it as the one exception to "no build step". | `index.html`, `script.js`, `projects.js`, `Jenkinsfile` | Done |
+| T2 | Homepage title and description built around what the site offers, brand last. Draft: "App developer: Kotlin, React and mobile apps \| SB Dev Works" (about 58 characters); the description names the live apps. App page titles stay as they are. | `index.html` | Done |
+| T3 | Organization JSON-LD on the homepage: name, url, logo, email, `sameAs` LinkedIn. No GitHub: `CLAUDE.md` says no GitHub link while the repos are private. A Person block only if the owner agrees to put their name on the site (see Owner decisions). | `index.html` | Done, Organization only |
+| T4 | `/favicon.ico` (32 px), `apple-touch-icon.png` (180 px) and `favicon.svg` rendered from the logo with Playwright, linked from every page. | root, `index.html`, `apps/*.html` | Done, no SVG (bitmap logo) |
+| T5 | Our own `404.html` in the site's style, with links home and to the projects. GitHub Pages serves it for any missing path. | `404.html` | Done |
+| T6 | `lastmod` in the sitemap, set from the date each page's content really changed. | `sitemap.xml`, `CLAUDE.md` (rule: update `lastmod` when a page changes) | Done |
+| T7 | `width`/`height` on every screenshot `<img>` in the app pages. | `apps/*.html` | Done |
+| T8 | Host Martian Mono ourselves (woff2 subset, `font-display: swap`, preload) instead of Google Fonts. This also stops a third-party request on every visit. | `assets/fonts/`, `styles.css`, all heads | Done |
+| T9 | Measure with PageSpeed or local Lighthouse before and after T8. | — | Open |
 
 ## Phase 2: owner setup
 
@@ -154,7 +154,7 @@ studies, a visible contact, and mentions on other sites.
 
 Open:
 
-1. **Your name on the site.** The site never shows a person's name, only "SB Dev Works". People
+1. ~~**Your name on the site.**~~ Decided 2026-12-09: no name. The site never shows a person's name, only "SB Dev Works". People
    who hire a solo developer search for and trust a person; LinkedIn now links from the site
    anyway. Yes means a Person block in the JSON-LD (T3), the name in About, and "built by <name>"
    on the app pages.
@@ -162,7 +162,7 @@ Open:
 3. **A Polish version** of the homepage and services page for Polish queries ("programista
    Kotlin", "aplikacja mobilna dla firmy")? That's double the upkeep. Recommended later, after
    Phase 3 in English.
-4. **T1 approach:** the homepage rows need to be in the HTML. Options: (a) the small render
+4. ~~**T1 approach:**~~ Decided 2026-12-09: the render script (a). the homepage rows need to be in the HTML. Options: (a) the small render
    script described in T1, which keeps `projects.js` as the one data file but adds a manual
    step; (b) hand-written rows in `index.html` and `projects.js` removed; (c) leave it and rely on
    Google rendering JS. Recommended: (a).
@@ -174,7 +174,7 @@ Decided:
 
 ## Order of work
 
-1. Owner answers 1 and 4.
+1. ~~Owner answers 1 and 4.~~ Done 2026-12-09.
 2. Phase 1: T1–T7, then T8 with T9 measurements, then push and deploy (GitHub Pages).
 3. Owner does Phase 2 the same week.
 4. Phase 3 case studies, one app page at a time, starting with Mój Dzionek and CzymTaniej.
