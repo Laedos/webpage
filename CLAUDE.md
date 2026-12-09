@@ -24,7 +24,8 @@ generated).
 - `projects.js` is the single source of truth for the homepage project grid. Never hand-edit the
   rows between the `projects:start`/`projects:end` markers in `index.html`; edit `PROJECTS`, then
   run `node tools/render-projects.mjs`. The Jenkins job runs it with `--check` and fails while the
-  rows are stale.
+  rows are stale. The homepage description (`<meta name="description">` and `og:description`) also
+  names the Live apps; update it when that list changes.
 - Every entry in `PROJECTS` needs a matching `apps/<slug>.html` (the card links to
   `apps/${slug}.html` unconditionally) — adding one without the other leaves a dead link.
 - SEO work follows `docs/SEO-PLAN.md`; keep its status line current.
