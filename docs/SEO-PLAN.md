@@ -1,6 +1,6 @@
 # SEO plan: sbdevworks.com Done | Done | Done (Organization, no Person) | Done (ico + apple-touch; no SVG, the logo is a bitmap) | Done | Done | Done | Done | Open |
 
-Status (2026-12-09): Phase 1 T1–T8 built and committed, not yet pushed or deployed. T9
+Status (2026-12-09): Phase 1 T1–T8 live on sbdevworks.com since 2026-12-09 (47408a7; live checks passed). T9
 (measuring) is open because the keyless PageSpeed quota was used up. Phase 2 waits for the owner.
 
 ## Goal
