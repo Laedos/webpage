@@ -1,7 +1,6 @@
-// Live apps get a full row with a screenshot and a link to their page, built ones a one-line teaser,
-// and the rest (MVP ready, in development) stay off the homepage until they are released.
+// Live apps get a full row with a screenshot and a link to their page; the rest stay off the
+// homepage until they are released.
 const liveList = document.getElementById("project-grid");
-const upcomingList = document.getElementById("upcoming-list");
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -33,12 +32,6 @@ for (const project of PROJECTS.filter((p) => p.statusClass === "live")) {
 
   item.appendChild(link);
   liveList.appendChild(item);
-}
-
-for (const project of PROJECTS.filter((p) => p.statusClass === "built")) {
-  const item = el("li", "upcoming-row");
-  item.append(el("h3", null, project.name), el("p", null, project.blurb));
-  upcomingList.appendChild(item);
 }
 
 for (const button of document.querySelectorAll("[data-copy]")) {

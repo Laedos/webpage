@@ -5,7 +5,7 @@
 // name:        project name
 // slug:        detail page filename (apps/<slug>.html) and screenshot prefix (assets/shots/<slug>-N.png)
 // status:      one of "Live", "Built, not yet released", "MVP ready", "In development" (statusClass matches it).
-//              The homepage shows Live apps in full, Built ones as a one-line teaser, and hides the rest.
+//              The homepage shows Live apps in full and hides the rest. Order here is the homepage order.
 // blurb:       one sentence, what it does for people
 // tags:        the same tags as the detail page, in the same order
 // image:       the card thumbnail, the project's first screenshot (or null)
@@ -29,16 +29,6 @@ const PROJECTS = [
     blurb: "Everything a dev team runs around its code, in one place: on-call, code review, standups, incidents, Kanban and a wiki.",
     tags: ["Kotlin","Ktor","React","React Native"],
     image: "assets/shots/zium-1.jpg",
-    imageTall: false,
-  },
-  {
-    name: "Arcade",
-    slug: "arcade",
-    status: "Live",
-    statusClass: "live",
-    blurb: "Small browser games: seven to play right now, and online party games in preview.",
-    tags: ["TypeScript","Vite","Canvas","Cloudflare"],
-    image: "assets/shots/arcade-1.jpg",
     imageTall: false,
   },
   {
@@ -119,6 +109,16 @@ const PROJECTS = [
     blurb: "See what a trip across Poland really costs by car or by train: fuel or charging, motorway tolls, parking and tickets.",
     tags: ["React","TypeScript","Kotlin","Ktor"],
     image: "assets/shots/czymtaniej-1.jpg",
+    imageTall: false,
+  },
+  {
+    name: "Arcade",
+    slug: "arcade",
+    status: "Live",
+    statusClass: "live",
+    blurb: "Small browser games: seven to play right now, and online party games in preview.",
+    tags: ["TypeScript","Vite","Canvas","Cloudflare"],
+    image: "assets/shots/arcade-1.jpg",
     imageTall: false,
   },
 ];

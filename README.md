@@ -11,7 +11,7 @@ styles.css    all styling (shared by the homepage and app detail pages); imports
 tokens.css    colours, type, spacing (the Terminal theme: Martian Mono on blue-black, the logo blue as the accent)
 base.css      base element rules
 projects.js   portfolio data (edit this to add/remove projects)
-script.js     renders the homepage: Live apps as full rows, Built ones as teasers, the rest hidden
+script.js     renders the homepage: Live apps as full rows, the rest hidden
 logo-glyphs.js  the logo as a grid of brightness levels, generated from assets/logo.png
 logo-art.js   draws that grid on the hero canvas (the <pre> in index.html is the no-script copy)
 year.js       footer year, shared by every page
