@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="../assets/logo-64.png" sizes="64x64" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="../assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=2026-12-09c" />
+  <link rel="stylesheet" href="../styles.css?v=2026-12-11" />
 </head>
 <body>
 
@@ -37,25 +37,23 @@
 
   <main>
     <div class="container">
-      <a href="../#projects" class="back-link">&larr; All projects</a>
+      <a href="../#projects" class="back-link">All projects</a>
 
       <section class="detail-hero">
-        <div class="status-pill live">Live</div>
-        <h1>CzymTaniej</h1>
-        <p class="detail-tagline">See what a trip across Poland really costs by car or by train: fuel or charging, motorway tolls, parking and tickets.</p>
-        <div class="tags">
-          <span class="tag">React</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Kotlin</span>
-          <span class="tag">Ktor</span>
+        <div class="detail-text">
+          <div class="status-pill live">Live</div>
+          <h1>CzymTaniej</h1>
+          <p class="detail-tagline">See what a trip across Poland really costs by car or by train: fuel or charging, motorway tolls, parking and tickets.</p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Kotlin</span>
+            <span class="tag">Ktor</span>
+          </div>
+          <p class="detail-cta"><a class="button" href="https://czymtaniej.pl">Open CzymTaniej</a></p>
         </div>
-        <p class="detail-cta"><a class="button" href="https://czymtaniej.pl">Open CzymTaniej</a></p>
-      </section>
-
-      <section class="detail-section">
-        <h2>Screenshots</h2>
-        <div class="gallery gallery-pair">
-          <a href="../assets/shots/czymtaniej-1.jpg"><img src="../assets/shots/czymtaniej-1.jpg" alt="Poznań to Kraków on a Google map with four car routes; the verdict says the train is 32.10 zł cheaper for two people and 41 minutes faster" width="2880" height="1800" loading="lazy" /></a>
+        <div class="gallery gallery-lead">
+          <a href="../assets/shots/czymtaniej-1.jpg"><img src="../assets/shots/czymtaniej-1.jpg" alt="Poznań to Kraków on a Google map with four car routes; the verdict says the train is 32.10 zł cheaper for two people and 41 minutes faster" width="2880" height="1800" fetchpriority="high" /></a>
           <a href="../assets/shots/czymtaniej-2.jpg"><img src="../assets/shots/czymtaniej-2.jpg" alt="The same result on a phone: the map of routes and the car-or-train verdict" width="1170" height="2532" loading="lazy" /></a>
           <a href="../assets/shots/czymtaniej-3.jpg"><img src="../assets/shots/czymtaniej-3.jpg" alt="Four car routes priced side by side, with fuel and motorway tolls per route and the toll-free one marked cheapest" width="2880" height="1800" loading="lazy" /></a>
           <a href="../assets/shots/czymtaniej-4.jpg"><img src="../assets/shots/czymtaniej-4.jpg" alt="Train options on a phone: PKP Intercity tickets for two, with travel time, changes and price per person" width="1170" height="2532" loading="lazy" /></a>
@@ -94,7 +92,15 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> SB Dev Works</p>
+      <p class="footer-mark">SB Dev Works</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../#projects">Projects</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+        <a href="https://play.sbdevworks.com">Arcade</a>
+        <a href="https://pl.linkedin.com/in/s%C5%82awomir-biczuk-5a625b167" rel="me">LinkedIn</a>
+      </nav>
+      <p class="footer-legal">&copy; <span id="year"></span> SB Dev Works</p>
     </div>
   </footer>
 

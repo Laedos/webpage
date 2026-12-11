@@ -38,8 +38,9 @@ generated).
   every page preloads the latin file. No Google Fonts requests.
 - Links back to the homepage use `../` (or `../#section`), never `../index.html`: Google indexes
   `/index.html` as a duplicate of `/` and reports it in Search Console.
-- `apps/*.html` pages are static copies of each other's structure (status, title, tagline, tags,
-  screenshots, overview, features, "Built with") — when changing that structure, update the existing pages too so they
+- `apps/*.html` pages are static copies of each other's structure (a hero of status, title, tagline,
+  tags and action beside the screenshot gallery, then overview, features, "Built with" and the
+  homepage footer) — when changing that structure, update the existing pages too so they
   stay consistent, don't let them drift into different layouts.
 - **Homepage visibility follows status:** `Live` apps get a full row with a screenshot and a link,
   in `projects.js` order (CzymTaniej second, Arcade last); every other status shows nothing. Every app that is not `Live` keeps its `apps/<slug>.html` with `<meta name="robots" content="noindex">`
@@ -78,9 +79,10 @@ No automated tests exist and none are planned (static content, nothing to unit-t
 - **"Built with"** is a `<dl class="built-with">` with one row per part (Android app, Web app,
   Mobile app, Desktop app, Server or Sync server, Architecture), and names every part the
   features rely on. A sync feature means the sync server is listed.
-- **An app with several kinds of user** (Mój Dzionek: parent, teacher, director) may replace
-  "Screenshots" + "Key features" with one section per role, each a gallery and its 4–6 feature
-  bullets (`.gallery-wide` for desktop shots). Other pages keep the single gallery.
+- **The hero gallery** takes one modifier: `gallery-phones` (four phone shots in a row),
+  `gallery-lead` (the first shot large, the rest as cropped thumbnails; with three shots the two
+  stack beside it) or `gallery-pair` (one desktop shot beside one phone shot). Its first image
+  carries `fetchpriority="high"` instead of `loading="lazy"`.
 - **Screenshots** live in `assets/shots/<slug>-N.png`. The first one is also the card thumbnail and
   the page's `og:image`. Every image has real alt text.
 - **No GitHub link.** The repos are private, so the profile shows almost nothing.

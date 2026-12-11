@@ -18,7 +18,7 @@
   <link rel="icon" type="image/png" href="../assets/logo-64.png" sizes="64x64" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="../assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=2026-12-09c" />
+  <link rel="stylesheet" href="../styles.css?v=2026-12-11" />
 </head>
 <body>
 
@@ -38,24 +38,22 @@
 
   <main>
     <div class="container">
-      <a href="../#projects" class="back-link">&larr; All projects</a>
+      <a href="../#projects" class="back-link">All projects</a>
 
       <section class="detail-hero">
-        <div class="status-pill mvp">MVP ready</div>
-        <h1>HavenEasy</h1>
-        <p class="detail-tagline">One shared app for running a household: tasks, shopping, bills and chores, in sync for everyone at home.</p>
-        <div class="tags">
-          <span class="tag">Android</span>
-          <span class="tag">Kotlin</span>
-          <span class="tag">Jetpack Compose</span>
-          <span class="tag">Ktor</span>
+        <div class="detail-text">
+          <div class="status-pill mvp">MVP ready</div>
+          <h1>HavenEasy</h1>
+          <p class="detail-tagline">One shared app for running a household: tasks, shopping, bills and chores, in sync for everyone at home.</p>
+          <div class="tags">
+            <span class="tag">Android</span>
+            <span class="tag">Kotlin</span>
+            <span class="tag">Jetpack Compose</span>
+            <span class="tag">Ktor</span>
+          </div>
         </div>
-      </section>
-
-      <section class="detail-section">
-        <h2>Screenshots</h2>
-        <div class="gallery">
-          <a href="../assets/shots/haveneasy-1.png"><img src="../assets/shots/haveneasy-1.png" alt="The home screen: each feature is a card, and Pro ones are marked" width="1080" height="2400" loading="lazy" /></a>
+        <div class="gallery gallery-phones">
+          <a href="../assets/shots/haveneasy-1.png"><img src="../assets/shots/haveneasy-1.png" alt="The home screen: each feature is a card, and Pro ones are marked" width="1080" height="2400" fetchpriority="high" /></a>
           <a href="../assets/shots/haveneasy-2.png"><img src="../assets/shots/haveneasy-2.png" alt="Household tasks grouped by category, with recurring ones flagged" width="1080" height="2400" loading="lazy" /></a>
           <a href="../assets/shots/haveneasy-3.png"><img src="../assets/shots/haveneasy-3.png" alt="A shared shopping list with quantities and tick-off checkboxes" width="1080" height="2400" loading="lazy" /></a>
           <a href="../assets/shots/haveneasy-4.png"><img src="../assets/shots/haveneasy-4.png" alt="Cleaning checklists, room by room" width="1080" height="2400" loading="lazy" /></a>
@@ -94,7 +92,15 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> SB Dev Works</p>
+      <p class="footer-mark">SB Dev Works</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../#projects">Projects</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+        <a href="https://play.sbdevworks.com">Arcade</a>
+        <a href="https://pl.linkedin.com/in/s%C5%82awomir-biczuk-5a625b167" rel="me">LinkedIn</a>
+      </nav>
+      <p class="footer-legal">&copy; <span id="year"></span> SB Dev Works</p>
     </div>
   </footer>
 

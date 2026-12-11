@@ -43,7 +43,7 @@ robots.txt    points crawlers at the sitemap
    ```
 
 2. Copy an existing file in `apps/` to `apps/<slug>.html` and edit the status, title, tagline,
-   tags, screenshots, overview, features, and "Built with" sections. Point its Open Graph tags at
+   tags, hero screenshot gallery, overview, features, and "Built with" sections. Point its Open Graph tags at
    the new page and its first screenshot. See CLAUDE.md's "Content conventions" for the rules.
 
 3. Add the page's canonical URL to `sitemap.xml` with today's date as `lastmod`.

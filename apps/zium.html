@@ -17,7 +17,7 @@
   <link rel="icon" type="image/png" href="../assets/logo-64.png" sizes="64x64" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preload" href="../assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../styles.css?v=2026-12-09c" />
+  <link rel="stylesheet" href="../styles.css?v=2026-12-11" />
 </head>
 <body>
 
@@ -37,25 +37,23 @@
 
   <main>
     <div class="container">
-      <a href="../#projects" class="back-link">&larr; All projects</a>
+      <a href="../#projects" class="back-link">All projects</a>
 
       <section class="detail-hero">
-        <div class="status-pill live">Live</div>
-        <h1>Zium</h1>
-        <p class="detail-tagline">Everything a software team runs around its code, in one place: on-call, code review, standups and retros, incidents, a Kanban board and a wiki.</p>
-        <div class="tags">
-          <span class="tag">Kotlin</span>
-          <span class="tag">Ktor</span>
-          <span class="tag">React</span>
-          <span class="tag">React Native</span>
+        <div class="detail-text">
+          <div class="status-pill live">Live</div>
+          <h1>Zium</h1>
+          <p class="detail-tagline">Everything a software team runs around its code, in one place: on-call, code review, standups and retros, incidents, a Kanban board and a wiki.</p>
+          <div class="tags">
+            <span class="tag">Kotlin</span>
+            <span class="tag">Ktor</span>
+            <span class="tag">React</span>
+            <span class="tag">React Native</span>
+          </div>
+          <p class="detail-cta"><a class="button" href="https://zium.sbdevworks.com">Open Zium</a></p>
         </div>
-        <p class="detail-cta"><a class="button" href="https://zium.sbdevworks.com">Open Zium</a></p>
-      </section>
-
-      <section class="detail-section">
-        <h2>Screenshots</h2>
-        <div class="gallery">
-          <a href="../assets/shots/zium-1.jpg?v=2"><img src="../assets/shots/zium-1.jpg?v=2" alt="My plate: today’s standup, a review request, an assigned card and upcoming on-call shifts across every team" width="2880" height="1800" loading="lazy" /></a>
+        <div class="gallery gallery-lead">
+          <a href="../assets/shots/zium-1.jpg?v=2"><img src="../assets/shots/zium-1.jpg?v=2" alt="My plate: today’s standup, a review request, an assigned card and upcoming on-call shifts across every team" width="2880" height="1800" fetchpriority="high" /></a>
           <a href="../assets/shots/zium-2.jpg?v=2"><img src="../assets/shots/zium-2.jpg?v=2" alt="The team’s Kanban board, with card types, labels, assignees and due dates" width="2880" height="1800" loading="lazy" /></a>
           <a href="../assets/shots/zium-3.jpg?v=2"><img src="../assets/shots/zium-3.jpg?v=2" alt="An open incident: severity, owner, action items and a timeline of what the team found" width="2880" height="1800" loading="lazy" /></a>
           <a href="../assets/shots/zium-4.jpg?v=2"><img src="../assets/shots/zium-4.jpg?v=2" alt="The service catalog: each service’s owner, tier, who is on call now and its open incidents" width="2880" height="1800" loading="lazy" /></a>
@@ -95,7 +93,15 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> SB Dev Works</p>
+      <p class="footer-mark">SB Dev Works</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../#projects">Projects</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+        <a href="https://play.sbdevworks.com">Arcade</a>
+        <a href="https://pl.linkedin.com/in/s%C5%82awomir-biczuk-5a625b167" rel="me">LinkedIn</a>
+      </nav>
+      <p class="footer-legal">&copy; <span id="year"></span> SB Dev Works</p>
     </div>
   </footer>
 

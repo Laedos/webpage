@@ -4,6 +4,9 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, a portfolio argues little; it leads with what is live and lets the paused work go unsaid */
 /* Hallmark · dropped "I care about high-quality code" and "I keep growing as both an engineer and a team leader" paragraphs, the About cut to three session entries · 58 names the screen budget */
 /* Hallmark · redesign: restyle on apps/*.html · their markup is kept, the shared stylesheet carries the new system */
+/* Hallmark · audit 2026-12-11 fixes: apps/*.html screenshots moved into the hero (Stage), sections set head-left, the Built with band, the home footer mast on every page, the back-link arrow dropped */
+/* Hallmark · waive 44c, 79: every hero is centred in its screen and its visual is capped by its column; the band left above and below is that centring, not a short hero */
+/* Hallmark · waive 59, 77 on apps/*.html: a Long Document shape, its sections nested in one container, so the linter sees two; the real gaps are 120px */
 @import url("./tokens.css?v=2026-12-09c");
 @import url("./base.css?v=2026-12-09c");
 
@@ -472,6 +475,30 @@ a:active {
   padding-block: var(--space-xl) var(--space-3xl);
 }
 
+.detail-hero:has(> .gallery) {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  justify-items: stretch;
+  gap: var(--space-3xl);
+  min-height: min(calc(100svh - var(--header-height) - var(--space-3xl)), 820px);
+}
+
+.detail-hero:has(> .gallery-phones) {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+}
+
+.detail-text {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+  container-type: inline-size;
+}
+
+/* Sized to the column so the longest app name (ArcheryHelper) fits on one line. */
+.detail-text h1 {
+  font-size: min(3.5rem, 9cqi);
+}
+
 .status-pill {
   padding: var(--space-3xs) var(--space-xs);
   border: var(--rule-hair) solid var(--color-rule-2);
@@ -500,28 +527,41 @@ a:active {
 }
 
 .detail-section {
-  padding-block: var(--space-3xl);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-lg) var(--gap-columns);
+  align-items: start;
+  padding-block: var(--section-gap-s);
   border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.detail-hero + .detail-section {
+  padding-top: var(--space-2xl);
+  border-top: 0;
 }
 
 .detail-section:last-child {
   padding-bottom: var(--section-gap-s);
 }
 
+/* The last section sits on a band that runs to the screen edges. */
+.detail-section:last-child:has(> .built-with) {
+  margin-top: var(--space-2xl);
+  border-top: 0;
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  box-shadow: 0 0 0 100vmax var(--color-paper-2);
+  clip-path: inset(0 -100vmax);
+}
+
+.detail-section > :not(h2) {
+  grid-column: 2;
+}
+
 .detail-section p {
   color: var(--color-ink-2);
-}
-
-.detail-section > h2 {
-  margin-bottom: var(--space-xl);
-}
-
-.detail-section p + p {
-  margin-top: var(--space-md);
-}
-
-.detail-section .gallery + .feature-list {
-  margin-top: var(--space-xl);
+  font-size: var(--text-lead);
+  line-height: 1.5;
 }
 
 .gallery {
@@ -530,8 +570,39 @@ a:active {
   gap: var(--space-md);
 }
 
-.gallery-wide {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* The first shot large, the rest a strip of equal thumbnails under it. */
+.gallery-lead {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gallery-lead > a:first-child {
+  grid-column: 1 / -1;
+}
+
+/* With two shots left, they stack beside the first instead of under it. */
+.gallery-lead:has(> a:nth-child(3):last-child) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.gallery-lead:has(> a:nth-child(3):last-child) > a:first-child {
+  grid-column: 1;
+  grid-row: span 2;
+}
+
+.gallery-lead:has(> a:nth-child(3):last-child) > a:first-child img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.gallery-lead > a:not(:first-child) {
+  aspect-ratio: 16 / 10;
+}
+
+.gallery-lead > a:not(:first-child) img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
 /* A desktop shot beside a phone shot, both the same height. */
@@ -557,8 +628,8 @@ a:active {
 }
 
 .feature-list {
-  display: grid;
-  gap: var(--space-sm);
+  columns: 2;
+  column-gap: var(--gap-columns);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -566,7 +637,8 @@ a:active {
 
 .feature-list li {
   position: relative;
-  max-width: 72ch;
+  break-inside: avoid;
+  margin-bottom: var(--space-md);
   padding-left: var(--space-lg);
   color: var(--color-ink-2);
 }
@@ -585,10 +657,15 @@ a:active {
 
 .built-with div {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: var(--gap-columns);
   padding-block: var(--space-md);
-  border-top: var(--rule-hair) solid var(--color-rule);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+}
+
+.built-with div:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
 
 .built-with dt {
@@ -603,6 +680,7 @@ a:active {
 /* Narrow screens */
 
 @media (max-width: 60rem) {
+  .detail-hero:has(> .gallery-phones),
   .hero-inner,
   .project-link,
   .about-inner {
@@ -618,11 +696,28 @@ a:active {
     gap: var(--space-lg);
   }
 
-  .gallery {
+  .detail-hero:has(> .gallery),
+  .detail-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-hero:has(> .gallery) {
+    min-height: 0;
+    gap: var(--space-xl);
+  }
+
+  .detail-section > :not(h2) {
+    grid-column: auto;
+  }
+
+  .feature-list {
+    columns: 1;
+  }
+
+  .gallery-phones {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gallery-wide,
   .gallery-pair {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -633,8 +728,19 @@ a:active {
     display: none;
   }
 
+  .mail-well {
+    padding: var(--space-md);
+  }
+
   .mail-address {
-    font-size: var(--text-lg);
+    font-size: min(var(--text-lg), 5.2vw);
+    white-space: nowrap;
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: var(--space-sm) var(--space-lg);
   }
 
   .built-with div {
