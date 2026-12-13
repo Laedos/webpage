@@ -34,8 +34,8 @@ robots.txt    points crawlers at the sitemap
    {
      name: "MyNewApp",
      slug: "my-new-app",                      // apps/my-new-app.html, assets/shots/my-new-app-N.png
-     status: "MVP ready",                     // "Live", "Built, not yet released" or "MVP ready"
-     statusClass: "mvp",                      // live, built or mvp, matching the status
+     status: "MVP ready",                     // "Live", "Built, not yet released", "MVP ready" or "In development"
+     statusClass: "mvp",                      // live, built, mvp or dev, matching the status
      blurb: "One sentence about what it does for people.",
      tags: ["Android", "Kotlin"],             // the same tags as the detail page, same order
      image: "assets/shots/my-new-app-1.png",  // card thumbnail, or null
