@@ -114,6 +114,16 @@ const PROJECTS = [
     imageTall: true,
   },
   {
+    name: "Mapowieść",
+    slug: "mapowiesc",
+    status: "In development",
+    statusClass: "dev",
+    blurb: "Museums, towns and trails build their own audio guides, and visitors open them in the phone’s browser.",
+    tags: ["React","TypeScript","Kotlin","Ktor"],
+    image: null,
+    imageTall: false,
+  },
+  {
     name: "Arcade",
     slug: "arcade",
     status: "Live",

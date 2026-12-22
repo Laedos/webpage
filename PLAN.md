@@ -3,7 +3,7 @@
 ## Status
 
 Static site, no build step, working and green in CI. `projects.js` (the cross-project sync file)
-is current as of 2026-12-13: all 11 projects with a site entry under `C:\Dev` are listed (Mój Dzionek, CzymTaniej, Zium, Doorwell, PollDrop, Odomo, ArcheryHelper, HavenEasy, procrast.io, Brown Map, Arcade), and only the Live ones appear on the homepage. The dated notes below are history; they use the names of their day (Tenanza, RotaHub, Handoffly, Dzieńki are now Doorwell, Zium and Mój Dzionek). Updated 2026-08-29: the
+is current as of 2026-12-22: all 12 projects with a site entry under `C:\Dev` are listed (Mój Dzionek, CzymTaniej, Zium, Doorwell, PollDrop, Odomo, ArcheryHelper, HavenEasy, procrast.io, Brown Map, Mapowieść, Arcade), and only the Live ones appear on the homepage. The dated notes below are history; they use the names of their day (Tenanza, RotaHub, Handoffly, Dzieńki are now Doorwell, Zium and Mój Dzionek). Updated 2026-08-29: the
 PairProgrammer and ShiftLoop entries were replaced by a single RotaHub entry now that both source
 apps have been retired (merged into RotaHub, archived on GitHub) — `apps/pairprogrammer.html` and
 `apps/shiftloop.html` removed, `apps/rotahub.html` added. Updated 2026-09-02: RotaHub renamed to
@@ -24,6 +24,9 @@ Updated 2026-11-09: Mój Dzionek and Zium marked Live, listed first in `projects
 with a link to its site (mojdzionek.pl, zium.sbdevworks.com). About rewritten around the
 career summary (ten years of Java, ERP, AWS/Docker, team lead), and the homepage sections share one
 72px rhythm.
+Updated 2026-12-22: Mapowieść added (`apps/mapowiesc.html`, In development, no screenshots yet); Zium's page says
+sign-up is closed and offers a demo; the Mój Dzionek gallery shows the parent app on demo data; the link preview
+is redrawn in the Terminal theme; the Pages workflow publishes only the site files.
 
 ## Next steps
 

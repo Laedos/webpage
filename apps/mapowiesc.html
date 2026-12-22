@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapowieść | SB Dev Works</title>
+  <meta name="description" content="Mapowieść: Museums, towns and trails build their own audio guides, and visitors open them in the phone’s browser." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://sbdevworks.com/apps/mapowiesc.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SB Dev Works" />
+  <meta property="og:title" content="Mapowieść | SB Dev Works" />
+  <meta property="og:description" content="Mapowieść: Museums, towns and trails build their own audio guides, and visitors open them in the phone’s browser." />
+  <meta property="og:url" content="https://sbdevworks.com/apps/mapowiesc.html" />
+  <meta property="og:image" content="https://sbdevworks.com/assets/social.png?v=2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" href="../assets/logo-64.png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="../assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../styles.css?v=2026-12-22" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <img src="../assets/logo-64.png" alt="" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">SB Dev Works</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../#projects">Projects</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <a href="../#projects" class="back-link">All projects</a>
+
+      <section class="detail-hero">
+        <div class="detail-text">
+          <div class="status-pill dev">In development</div>
+          <h1>Mapowieść</h1>
+          <p class="detail-tagline">Museums, towns and trails build their own audio guides, and visitors open them in the phone’s browser.</p>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Kotlin</span>
+            <span class="tag">Ktor</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Overview</h2>
+        <p>Mapowieść (from the Polish for “map” and “story”) is an editor for phone audio guides. A museum, a town or a vineyard puts its stops on a map, adds the story, a photo and a recording to each one, and gets a finished guide.</p>
+        <p>The guides run on a player I also use for guides I build by hand. The editor isn’t open to clients yet.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Key features</h2>
+        <ul class="feature-list">
+          <li>A guide editor in the browser: a route, up to 25 stops, texts, photos and your own recordings</li>
+          <li>Pins placed on a map</li>
+          <li>A full preview before the guide is published</li>
+          <li>Visitors open the guide from a link or a QR code, with nothing to install</li>
+          <li>Works offline once the visitor has saved it</li>
+          <li>Host the finished guide yourself, or have it hosted for you</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h2>Built with</h2>
+        <dl class="built-with">
+          <div><dt>Web app</dt><dd>React, TypeScript, Vite, TanStack Query, Tailwind CSS, Leaflet</dd></div>
+          <div><dt>Guide player</dt><dd>Plain HTML, CSS and JavaScript, Leaflet</dd></div>
+          <div><dt>Server</dt><dd>Kotlin, Ktor, Exposed, Flyway, PostgreSQL</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-mark">SB Dev Works</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../#projects">Projects</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+        <a href="https://play.sbdevworks.com">Arcade</a>
+        <a href="https://pl.linkedin.com/in/s%C5%82awomir-biczuk-5a625b167" rel="me">LinkedIn</a>
+      </nav>
+      <p class="footer-legal">&copy; <span id="year"></span> SB Dev Works</p>
+    </div>
+  </footer>
+
+  <script src="../year.js"></script>
+</body>
+</html>
