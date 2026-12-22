@@ -19,7 +19,7 @@ logo-glyphs.js  the logo as a grid of brightness levels, generated from assets/l
 logo-art.js   draws that grid on the hero canvas (the <pre> in index.html is the no-script copy)
 year.js       footer year, shared by every page
 assets/       logo.png (source), logo-64.png / logo-176.png (sizes the pages use),
-              social.png (link-preview image), shots/<slug>-N.png (project screenshots),
+              social.png (link-preview image), shots/<slug>-N.png (project screenshots; shots/small/ holds the reduced copies pages show),
               fonts/ (Martian Mono, self-hosted, OFL)
 apps/         one detail page per project (apps/<slug>.html)
 sitemap.xml   canonical URL of every page, for search engines
@@ -38,7 +38,7 @@ robots.txt    points crawlers at the sitemap
      statusClass: "mvp",                      // live, built, mvp or dev, matching the status
      blurb: "One sentence about what it does for people.",
      tags: ["Android", "Kotlin"],             // the same tags as the detail page, same order
-     image: "assets/shots/my-new-app-1.png",  // card thumbnail, or null
+     image: "assets/shots/small/my-new-app-1.webp",  // card thumbnail, or null
    },
    ```
 
@@ -60,8 +60,8 @@ every project under `C:\Dev`.
 ## Hosting
 
 Hosted on **GitHub Pages** at **sbdevworks.com**. A workflow at
-`.github/workflows/deploy-pages.yml` deploys the repo root on every push to `main` using GitHub's
-official Pages actions — no build step involved. `CNAME` (repo root) pins the custom domain; the
+`.github/workflows/deploy-pages.yml` copies the site files (not the docs, tools or `projects.js`) and
+deploys them on every push to `main` with GitHub's official Pages actions — no build step involved. `CNAME` (repo root) pins the custom domain; the
 `Settings → Pages` custom-domain field is set to match. DNS at the registrar points the apex
 domain at GitHub Pages' four A records (`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`) —
 see GitHub's [custom domain docs](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)
@@ -77,7 +77,7 @@ old `https://laedos.github.io/webpage/` URL keeps working as a GitHub-provided f
 - **Netlify / Vercel**: connect the GitHub repo, leave the build command empty and the
   publish directory as `/` — both auto-deploy on every push and give you free HTTPS.
 - **Any static file host** (S3 + CloudFront, Cloudflare Pages, a plain web server, etc.):
-  just upload the contents of this folder as-is.
+  upload the files the workflow's "Stage the site files" step copies.
 
 ## Local preview
 

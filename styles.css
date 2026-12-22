@@ -29,6 +29,10 @@ h1 {
   font-size: min(var(--text-display), 3.75rem);
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .lead {
   color: var(--color-ink-2);
 }
@@ -87,6 +91,7 @@ a:active {
 }
 
 .site-nav a {
+  padding-block: var(--space-sm);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -118,17 +123,6 @@ a:active {
   transform: translateY(1px);
 }
 
-.button.secondary {
-  background: transparent;
-  border-color: var(--color-ink-2);
-  color: var(--color-ink);
-}
-
-.button.secondary:hover {
-  background: var(--color-paper-3);
-  color: var(--color-ink);
-}
-
 /* Hero */
 
 .hero-inner {
@@ -144,6 +138,12 @@ a:active {
   display: grid;
   gap: var(--space-lg);
   justify-items: start;
+  container-type: inline-size;
+}
+
+/* Sized to the column so "I build stuff," fits on one line. */
+.hero-text h1 {
+  font-size: min(3.75rem, 9.7cqi);
 }
 
 .hero-actions {
@@ -400,12 +400,6 @@ a:active {
   transform: translateY(1px);
 }
 
-.copy:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
 .copy svg path {
   fill: none;
   stroke: currentColor;
@@ -471,14 +465,12 @@ a:active {
 .detail-hero {
   display: grid;
   gap: var(--space-lg);
-  justify-items: start;
   padding-block: var(--space-xl) var(--space-3xl);
 }
 
 .detail-hero:has(> .gallery) {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
-  justify-items: stretch;
   gap: var(--space-3xl);
   min-height: min(calc(100svh - var(--header-height) - var(--space-3xl)), 820px);
 }
@@ -523,6 +515,10 @@ a:active {
 }
 
 .detail-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-lg);
   margin: 0;
 }
 
@@ -568,6 +564,10 @@ a:active {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-md);
+}
+
+.gallery-phones:has(> a:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* The first shot large, the rest a strip of equal thumbnails under it. */
@@ -725,7 +725,11 @@ a:active {
 
 @media (max-width: 40rem) {
   .brand-name {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .mail-well {

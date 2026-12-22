@@ -2,7 +2,7 @@
 // the apps' own names. Regenerate the rows from assets/logo.png if the logo changes.
 const LOGO_GLYPHS = {
   cols: 130,
-  text: "mojdzionekziumarcadedoorwellpolldropbrownmapkotlinktorreacttypescriptexpoandroidjetpackcomposepostgresqldockersbdevworks",
+  text: "mojdzionekczymtaniejziumarcadedoorwellpolldropbrownmapkotlinktorreacttypescriptexpoandroidjetpackcomposepostgresqldockersbdevworks",
   rows: [
     "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
     "0000000000000000000000000000000000000000000000000000000000000000011111111110000000000000000000000000000000000000000000000000000000",

@@ -11,8 +11,8 @@ of the backend/frontend/testing sections there don't apply here; see below for w
 ## Structure
 
 See [README.md](README.md)'s "Structure" section — it's accurate and this file doesn't repeat it.
-In short: `index.html` + `styles.css` + `script.js`/`year.js` render the homepage from the data in
-`projects.js`; `apps/<slug>.html` is one static detail page per project, hand-written (not
+In short: `tools/render-projects.mjs` writes the Live apps from `projects.js` into `index.html` as
+static rows; `apps/<slug>.html` is one static detail page per project, hand-written (not
 generated).
 
 ## Conventions
@@ -28,6 +28,8 @@ generated).
   names the Live apps; update it when that list changes.
 - Every entry in `PROJECTS` needs a matching `apps/<slug>.html` (the card links to
   `apps/${slug}.html` unconditionally) — adding one without the other leaves a dead link.
+- The Pages workflow publishes only the files its "Stage the site files" step copies. A new root file that
+  visitors need goes into that `cp` line. Actions are pinned to commit hashes.
 - SEO work follows `docs/SEO-PLAN.md`; keep its status line current.
 - `sitemap.xml` lists the homepage and every indexable `apps/<slug>.html` by its canonical URL,
   each with a `lastmod` of the day its content last changed (not a restyle). Adding, renaming,
@@ -69,7 +71,7 @@ No automated tests exist and none are planned (static content, nothing to unit-t
 
 - **Voice:** first person singular. It's one developer's portfolio ("I build…"), never "we".
 - **Status:** exactly one of four labels, identical on the card and the detail page: `Live`
-  (someone can use it right now, with a link), `Built, not yet released`, `MVP ready` (a working MVP, development paused),
+  (running, with a link; where sign-up is closed, as in Zium, the page says so and how to get a look), `Built, not yet released`, `MVP ready` (a working MVP, development paused),
   or `In development` (being built right now). Each has its own pill colour
   (`.status-pill.live` / `.built` / `.mvp` / `.dev`).
 - **Copy:** lead with what the product does for people; engineering detail belongs in "Built with"
@@ -79,10 +81,13 @@ No automated tests exist and none are planned (static content, nothing to unit-t
 - **"Built with"** is a `<dl class="built-with">` with one row per part (Android app, Web app,
   Mobile app, Desktop app, Server or Sync server, Architecture), and names every part the
   features rely on. A sync feature means the sync server is listed.
-- **The hero gallery** takes one modifier: `gallery-phones` (four phone shots in a row),
+- **The hero gallery** takes one modifier: `gallery-phones` (four phone shots in a row, or two),
   `gallery-lead` (the first shot large, the rest as cropped thumbnails; with three shots the two
   stack beside it) or `gallery-pair` (one desktop shot beside one phone shot). Its first image
   carries `fetchpriority="high"` instead of `loading="lazy"`.
-- **Screenshots** live in `assets/shots/<slug>-N.png`. The first one is also the card thumbnail and
-  the page's `og:image`. Every image has real alt text.
+- **Screenshots** live full size in `assets/shots/<slug>-N.png` (or `.jpg`), which the gallery links to.
+  Pages show the reduced copies in `assets/shots/small/<slug>-N.webp`: 1440 px wide for a landscape first
+  shot, 640 px for the rest. A new or changed shot needs both. The first one is also the card thumbnail
+  and the page's `og:image` (Mój Dzionek's is `mojdzionek-site.png`, since its shots are all phones).
+  Every image has real alt text.
 - **No GitHub link.** The repos are private, so the profile shows almost nothing.

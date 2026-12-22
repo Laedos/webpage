@@ -19,8 +19,8 @@ from. No automated tests exist for this site — see [CLAUDE.md](CLAUDE.md) for 
 
 For each entry in `PROJECTS` (`projects.js`):
 
-- [ ] The card renders on the homepage grid with the right name, blurb, and tags.
-- [ ] Clicking the card opens `apps/<slug>.html` (not a 404) — every `slug` in `projects.js` has a
+- [ ] A `Live` entry has a homepage row with the right name, blurb, and tags; other statuses have none.
+- [ ] Its page opens at `apps/<slug>.html` (not a 404) — every `slug` in `projects.js` has a
       matching file in `apps/`.
 - [ ] The detail page's title, tagline, overview, features, and "Built with" sections are accurate
       and not copy-pasted leftovers from whichever page it was cloned from.
@@ -29,12 +29,14 @@ For each entry in `PROJECTS` (`projects.js`):
 
 - [ ] Homepage and every `apps/*.html` page share the same header/footer/nav look (via
       `styles.css`) — no page has drifted to a different layout.
-- [ ] Logo (`assets/logo.png`) loads in the header, hero, and browser tab favicon.
+- [ ] Logo loads in the header (`assets/logo-64.png`) and the browser tab, and the hero draws it in glyphs.
 - [ ] Footer year (`year.js`) shows the current year on every page.
 - [ ] Resize to a narrow (mobile-width) viewport — header nav, hero, project grid, and contact
       section all stay readable, no horizontal scroll.
 
 ## 4. Local preview before pushing
+
+- [ ] `node tools/render-projects.mjs --check` passes (Jenkins fails otherwise).
 
 ```bash
 python3 -m http.server 8000
