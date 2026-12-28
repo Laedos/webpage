@@ -2,6 +2,7 @@
 
 Status (2026-12-09): Phase 1 T1–T8 live on sbdevworks.com since 2026-12-09 (47408a7; live checks passed). T9
 (measuring) is open because the keyless PageSpeed quota was used up. Phase 2 waits for the owner.
+A Polish version (`pl/`, with `hreflang` pairs and sitemap entries) was built 2026-12-28.
 
 ## Goal
 

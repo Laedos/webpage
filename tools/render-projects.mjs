@@ -1,7 +1,7 @@
-// Writes the homepage's Live project rows from projects.js into index.html as static HTML, so
-// crawlers and link previews that don't run JavaScript still see the apps.
-//   node tools/render-projects.mjs          rewrite index.html
-//   node tools/render-projects.mjs --check  exit 1 if index.html is out of date (Jenkins runs this)
+// Writes the homepage's Live project rows from projects.js into index.html and pl/index.html as
+// static HTML, so crawlers and link previews that don't run JavaScript still see the apps.
+//   node tools/render-projects.mjs          rewrite both homepages
+//   node tools/render-projects.mjs --check  exit 1 if either is out of date (Jenkins runs this)
 import { readFileSync, writeFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
@@ -16,42 +16,56 @@ function loadProjects(source) {
   return runInNewContext(`${source}\nPROJECTS;`);
 }
 
-function renderRows(projects, indent) {
+const PAGES = [
+  { path: "index.html", assets: "", more: "Read more", text: (project) => project },
+  { path: "pl/index.html", assets: "../", more: "Więcej", text: polishText },
+];
+
+function polishText(project) {
+  if (!project.pl?.blurb) throw new Error(`${project.slug} is Live but has no Polish blurb in projects.js`);
+  return { name: project.name, ...project.pl };
+}
+
+function renderRows(projects, indent, page) {
   return projects
     .filter((project) => project.statusClass === "live")
     .map((project) => {
+      const { name, blurb } = page.text(project);
       const tags = project.tags.map((tag) => `<span class="tag">${escape(tag)}</span>`).join("");
       const shot = project.image
-        ? `<div class="${project.imageTall ? "project-shot project-shot-tall" : "project-shot"}"><img src="${escape(project.image)}" alt="" loading="lazy" /></div>`
+        ? `<div class="${project.imageTall ? "project-shot project-shot-tall" : "project-shot"}"><img src="${page.assets}${escape(project.image)}" alt="" loading="lazy" /></div>`
         : "";
       return (
         `${indent}<li class="project-row"><a class="project-link" href="apps/${escape(project.slug)}.html">` +
-        `<div class="project-text"><h3>${escape(project.name)}</h3><p class="project-blurb">${escape(project.blurb)}</p>` +
-        `<p class="tags">${tags}</p><span class="project-more">Read more</span></div>${shot}</a></li>`
+        `<div class="project-text"><h3>${escape(name)}</h3><p class="project-blurb">${escape(blurb)}</p>` +
+        `<p class="tags">${tags}</p><span class="project-more">${page.more}</span></div>${shot}</a></li>`
       );
     })
     .join("\n");
 }
 
-function render(html, projects) {
+function render(html, projects, page) {
   const start = html.indexOf(START);
   const end = html.indexOf(END);
-  if (start < 0 || end < start) throw new Error("index.html has no projects:start/end markers");
+  if (start < 0 || end < start) throw new Error(`${page.path} has no projects:start/end markers`);
   const indent = html.slice(html.lastIndexOf("\n", end) + 1, end);
-  const rows = renderRows(projects, `${indent}  `);
+  const rows = renderRows(projects, `${indent}  `, page);
   return `${html.slice(0, start + START.length)}\n${rows}\n${indent}${html.slice(end)}`;
 }
 
-const indexUrl = new URL("index.html", root);
-const html = readFileSync(indexUrl, "utf8").replaceAll("\r\n", "\n");
-const next = render(html, loadProjects(readFileSync(new URL("projects.js", root), "utf8")));
-if (process.argv.includes("--check")) {
-  if (next !== html) {
-    console.error("index.html project rows are stale: run node tools/render-projects.mjs");
-    process.exit(1);
+const projects = loadProjects(readFileSync(new URL("projects.js", root), "utf8"));
+const check = process.argv.includes("--check");
+for (const page of PAGES) {
+  const url = new URL(page.path, root);
+  const html = readFileSync(url, "utf8").replaceAll("\r\n", "\n");
+  const next = render(html, projects, page);
+  if (!check) {
+    writeFileSync(url, next);
+    console.log(`${page.path} project rows written`);
+  } else if (next === html) {
+    console.log(`${page.path} project rows match projects.js`);
+  } else {
+    console.error(`${page.path} project rows are stale: run node tools/render-projects.mjs`);
+    process.exitCode = 1;
   }
-  console.log("index.html project rows match projects.js");
-} else {
-  writeFileSync(indexUrl, next);
-  console.log("index.html project rows written");
 }

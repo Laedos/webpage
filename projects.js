@@ -1,14 +1,16 @@
-// Portfolio data. tools/render-projects.mjs writes the homepage rows from it into index.html as
-// static HTML; no page loads this file. To add a project:
+// Portfolio data. tools/render-projects.mjs writes the homepage rows from it into index.html and
+// pl/index.html as static HTML; no page loads this file. To add a project:
 //   1. add an object below
-//   2. create apps/<slug>.html for its detail page, with the same structure as the others
-//   3. run `node tools/render-projects.mjs` (Jenkins fails while index.html is out of date)
+//   2. create apps/<slug>.html for its detail page, with the same structure as the others, and
+//      pl/apps/<slug>.html once it is Live
+//   3. run `node tools/render-projects.mjs` (Jenkins fails while either homepage is out of date)
 //
 // name:        project name
 // slug:        detail page filename (apps/<slug>.html) and screenshot prefix (assets/shots/<slug>-N.png)
 // status:      one of "Live", "Built, not yet released", "MVP ready", "In development" (statusClass matches it).
 //              The homepage shows Live apps in full and hides the rest. Order here is the homepage order.
 // blurb:       one sentence, what it does for people
+// pl:          the Polish blurb (and name, if it differs) for pl/index.html; every Live entry needs one
 // tags:        the same tags as the detail page, in the same order
 // image:       the card thumbnail, the reduced copy of the project's first screenshot (or null)
 // imageTall:   true for a phone screenshot, so the card shows it whole instead of cropping it
@@ -19,6 +21,7 @@ const PROJECTS = [
     status: "Live",
     statusClass: "live",
     blurb: "A preschool’s day on the parents’ phones, with a web panel for the director.",
+    pl: { blurb: "Dzień przedszkolaka w telefonie rodzica i panel w przeglądarce dla dyrekcji." },
     tags: ["React Native","Expo","Kotlin","Ktor"],
     image: "assets/shots/small/mojdzionek-1.webp",
     imageTall: true,
@@ -29,9 +32,21 @@ const PROJECTS = [
     status: "Live",
     statusClass: "live",
     blurb: "See what a trip across Poland really costs by car, train, coach or plane: fuel or charging, motorway tolls, parking and tickets.",
+    pl: { blurb: "Sprawdź, ile naprawdę kosztuje podróż po Polsce samochodem, pociągiem, autokarem albo samolotem. Z paliwem lub ładowaniem, autostradami, parkingiem i biletami." },
     tags: ["React","TypeScript","Kotlin","Ktor"],
     image: "assets/shots/small/czymtaniej-1.webp",
     imageTall: false,
+  },
+  {
+    name: "Audio guides",
+    slug: "audioguides",
+    status: "Live",
+    statusClass: "live",
+    blurb: "Audio guides that open in the phone’s browser. The first one takes visitors around the open-air museum in Ochla.",
+    pl: { name: "Audioprzewodniki", blurb: "Audioprzewodniki, które otwierasz w przeglądarce telefonu. Pierwszy oprowadza po skansenie w Ochli." },
+    tags: ["JavaScript","Leaflet","WordPress"],
+    image: "assets/shots/small/audioguides-1.webp",
+    imageTall: true,
   },
   {
     name: "Zium",
@@ -39,6 +54,7 @@ const PROJECTS = [
     status: "Live",
     statusClass: "live",
     blurb: "On-call, code review, standups, incidents, Kanban and a wiki for software teams.",
+    pl: { blurb: "Dyżury, code review, standupy, incydenty, Kanban i wiki dla zespołów programistów." },
     tags: ["Kotlin","Ktor","React","React Native"],
     image: "assets/shots/small/zium-1.webp",
     imageTall: false,
@@ -129,6 +145,7 @@ const PROJECTS = [
     status: "Live",
     statusClass: "live",
     blurb: "Small browser games: thirteen to play right now, and online party games in preview.",
+    pl: { blurb: "Małe gry w przeglądarce: w trzynaście zagrasz od razu, a imprezowe gry online możesz na razie podejrzeć." },
     tags: ["TypeScript","Vite","Canvas","Cloudflare"],
     image: "assets/shots/small/arcade-1.webp",
     imageTall: false,

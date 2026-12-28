@@ -27,7 +27,7 @@ jobs:
       - name: Stage the site files
         run: |
           mkdir _site
-          cp -r *.html *.css script.js year.js logo-*.js favicon.ico apple-touch-icon.png robots.txt sitemap.xml CNAME apps assets _site/
+          cp -r *.html *.css script.js year.js logo-*.js favicon.ico apple-touch-icon.png robots.txt sitemap.xml CNAME apps assets pl _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:

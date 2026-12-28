@@ -11,7 +11,7 @@ styles.css    all styling (shared by the homepage and app detail pages); imports
 tokens.css    colours, type, spacing (the Terminal theme: Martian Mono on blue-black, the logo blue as the accent)
 base.css      base element rules
 projects.js   portfolio data (edit this to add/remove projects)
-tools/render-projects.mjs  writes the Live apps from projects.js into index.html as static rows
+tools/render-projects.mjs  writes the Live apps from projects.js into both homepages as static rows
 script.js     the email copy button
 404.html      the page GitHub Pages serves for a missing path
 favicon.ico, apple-touch-icon.png  icons browsers look for in the root
@@ -19,9 +19,10 @@ logo-glyphs.js  the logo as a grid of brightness levels, generated from assets/l
 logo-art.js   draws that grid on the hero canvas (the <pre> in index.html is the no-script copy)
 year.js       footer year, shared by every page
 assets/       logo.png (source), logo-64.png / logo-176.png (sizes the pages use),
-              social.png (link-preview image), shots/<slug>-N.png (project screenshots; shots/small/ holds the reduced copies pages show),
+              social.png and social-pl.png (link-preview images), shots/<slug>-N.png (project screenshots; shots/small/ holds the reduced copies pages show),
               fonts/ (Martian Mono, self-hosted, OFL)
 apps/         one detail page per project (apps/<slug>.html)
+pl/           the Polish version: homepage and the pages reachable from it, same structure
 sitemap.xml   canonical URL of every page, for search engines
 robots.txt    points crawlers at the sitemap
 ```
@@ -37,6 +38,7 @@ robots.txt    points crawlers at the sitemap
      status: "MVP ready",                     // "Live", "Built, not yet released", "MVP ready" or "In development"
      statusClass: "mvp",                      // live, built, mvp or dev, matching the status
      blurb: "One sentence about what it does for people.",
+     pl: { blurb: "Jedno zdanie po polsku." }, // required once Live; add name if it differs
      tags: ["Android", "Kotlin"],             // the same tags as the detail page, same order
      image: "assets/shots/small/my-new-app-1.webp",  // card thumbnail, or null
    },
@@ -46,6 +48,7 @@ robots.txt    points crawlers at the sitemap
    tags, hero screenshot gallery, overview, features, and "Built with" sections. Point its Open Graph tags at
    the new page and its first screenshot. See CLAUDE.md's "Content conventions" for the rules.
 
+   For a Live app also write `pl/apps/<slug>.html`, with `hreflang` links in both.
 3. Add the page's canonical URL to `sitemap.xml` with today's date as `lastmod`.
 4. Run `node tools/render-projects.mjs` to rewrite the homepage rows. Jenkins fails while
    they don't match `projects.js`.

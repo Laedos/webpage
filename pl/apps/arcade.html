@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arcade | SB Dev Works</title>
+  <meta name="description" content="Arcade: Małe gry w przeglądarce, bez instalowania i bez konta. Wybierasz i grasz." />
+  <link rel="canonical" href="https://sbdevworks.com/pl/apps/arcade.html" />
+  <link rel="alternate" hreflang="en" href="https://sbdevworks.com/apps/arcade.html" />
+  <link rel="alternate" hreflang="pl" href="https://sbdevworks.com/pl/apps/arcade.html" />
+  <link rel="alternate" hreflang="x-default" href="https://sbdevworks.com/apps/arcade.html" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SB Dev Works" />
+  <meta property="og:title" content="Arcade | SB Dev Works" />
+  <meta property="og:description" content="Arcade: Małe gry w przeglądarce, bez instalowania i bez konta. Wybierasz i grasz." />
+  <meta property="og:url" content="https://sbdevworks.com/pl/apps/arcade.html" />
+  <meta property="og:image" content="https://sbdevworks.com/assets/shots/arcade-1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" type="image/png" href="../../assets/logo-64.png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="../../assets/fonts/martian-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../styles.css?v=2026-12-28" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../" class="brand">
+        <img src="../../assets/logo-64.png" alt="" class="brand-logo" width="32" height="32" />
+        <span class="brand-name">SB Dev Works</span>
+      </a>
+      <nav class="site-nav" aria-label="Główne menu">
+        <a href="../#projects">Projekty</a>
+        <a href="../#about">O mnie</a>
+        <a href="../#contact">Kontakt</a>
+        <a href="../../apps/arcade.html" lang="en" hreflang="en" aria-label="English version">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <a href="../#projects" class="back-link">Wszystkie projekty</a>
+
+      <section class="detail-hero">
+        <div class="detail-text">
+          <div class="status-pill live">Działa</div>
+          <h1>Arcade</h1>
+          <p class="detail-tagline">Małe gry w przeglądarce, bez instalowania i bez konta. Wybierasz i grasz.</p>
+          <div class="tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">Vite</span>
+            <span class="tag">Canvas</span>
+            <span class="tag">Cloudflare</span>
+          </div>
+          <p class="detail-cta"><a class="button" href="https://play.sbdevworks.com">Zagraj</a></p>
+        </div>
+        <div class="gallery gallery-lead">
+          <a href="../../assets/shots/arcade-1.jpg"><img src="../../assets/shots/small/arcade-1.webp" alt="Menu Arcade: gry dla jednej osoby i imprezowe gry online, każda z ilustrowaną kartą" width="1440" height="900" fetchpriority="high" /></a>
+          <a href="../../assets/shots/arcade-2.jpg"><img src="../../assets/shots/small/arcade-2.webp" alt="Slingwell w locie: gracz puścił orbitę jednej planety i leci do następnej" width="640" height="1385" loading="lazy" /></a>
+          <a href="../../assets/shots/arcade-3.jpg"><img src="../../assets/shots/small/arcade-3.webp" alt="2048 w trakcie gry: pełna plansza połączonych kafelków i bieżący wynik" width="640" height="1385" loading="lazy" /></a>
+          <a href="../../assets/shots/arcade-4.jpg?v=2"><img src="../../assets/shots/small/arcade-4.webp" alt="Mines w trakcie gry: odkryty fragment planszy z liczbami wokół zakrytych pól" width="640" height="1385" loading="lazy" /></a>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Opis</h2>
+        <p>Szybkie gry w przeglądarce pod adresem play.sbdevworks.com. Zasady każdej załapiesz w kilka sekund, na telefonie i na komputerze.</p>
+        <p>Imprezowe gry online nie są jeszcze otwarte, ale każdą możesz przeklikać w podglądzie.</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Funkcje</h2>
+        <ul class="feature-list">
+          <li>Gry zręcznościowe: Slingwell, Stacker, Brick Breaker, Wallflip i Rings</li>
+          <li>Łamigłówki i pamięć: Lights Out, 2048, Mines, Circuit, Slide i Echo</li>
+          <li>Mirror Snake: co czwarte jabłko na kilka sekund odwraca sterowanie</li>
+          <li>Four in a Row: dwie osoby przy jednym ekranie</li>
+          <li>Najlepsze wyniki zapisane w przeglądarce</li>
+          <li>Online w podglądzie: Doodle Telephone, Quiz Night, Imposter oraz Rock Paper Scissors</li>
+          <li>Klawiatura na komputerze, dotyk na telefonie</li>
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h2>Pod spodem</h2>
+        <dl class="built-with">
+          <div><dt>Gry</dt><dd>TypeScript, Vite, Canvas 2D i zwykły DOM, bez frameworka</dd></div>
+          <div><dt>Pokoje online</dt><dd>Cloudflare Workers z Durable Objects (w podglądzie)</dd></div>
+          <div><dt>Jakość</dt><dd>Reguły gier oddzielone od rysowania i sprawdzane testami jednostkowymi w Vitest</dd></div>
+          <div><dt>Hosting</dt><dd>GitHub Pages</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-mark">SB Dev Works</p>
+      <nav class="footer-links" aria-label="Stopka">
+        <a href="../#projects">Projekty</a>
+        <a href="../#about">O mnie</a>
+        <a href="../#contact">Kontakt</a>
+        <a href="https://play.sbdevworks.com">Arcade</a>
+        <a href="https://pl.linkedin.com/in/s%C5%82awomir-biczuk-5a625b167" rel="me">LinkedIn</a>
+      </nav>
+      <p class="footer-legal">&copy; <span id="year"></span> SB Dev Works</p>
+    </div>
+  </footer>
+
+  <script src="../../year.js"></script>
+</body>
+</html>

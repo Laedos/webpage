@@ -13,7 +13,7 @@ of the backend/frontend/testing sections there don't apply here; see below for w
 See [README.md](README.md)'s "Structure" section — it's accurate and this file doesn't repeat it.
 In short: `tools/render-projects.mjs` writes the Live apps from `projects.js` into `index.html` as
 static rows; `apps/<slug>.html` is one static detail page per project, hand-written (not
-generated).
+generated). `pl/` is the Polish version: the homepage and the pages a visitor can reach from it.
 
 ## Conventions
 
@@ -22,12 +22,19 @@ generated).
   incidental refactor. The one exception is `tools/render-projects.mjs` (plain Node, no
   dependencies, run by hand), so crawlers that don't run JavaScript still see the apps.
 - `projects.js` is the single source of truth for the homepage project grid. Never hand-edit the
-  rows between the `projects:start`/`projects:end` markers in `index.html`; edit `PROJECTS`, then
+  rows between the `projects:start`/`projects:end` markers in `index.html` and `pl/index.html`; edit `PROJECTS`, then
   run `node tools/render-projects.mjs`. The Jenkins job runs it with `--check` and fails while the
   rows are stale. The homepage description (`<meta name="description">` and `og:description`) also
   names the Live apps; update it when that list changes.
 - Every entry in `PROJECTS` needs a matching `apps/<slug>.html` (the card links to
   `apps/${slug}.html` unconditionally) — adding one without the other leaves a dead link.
+- **Polish version (`pl/`):** `pl/index.html` and `pl/apps/<slug>.html` mirror the English pages of
+  every Live app and of Mapowieść (linked from the audio guides page). A change to one of those pages is made in both languages in the
+  same commit. Pages of unreleased apps stay English only, with no language link; releasing an app
+  means writing its Polish page and the `pl.blurb` in `projects.js` (the render tool fails without it).
+  Each indexable pair links to the other with `hreflang` (`en`, `pl`, `x-default` = English) and both are in the sitemap.
+  Status labels: `Działa`, `W budowie`. Copy follows the polish-blog-post skill, first person singular,
+  worded so it doesn't give the owner a grammatical gender ("programuję", not a past-tense form).
 - The Pages workflow publishes only the files its "Stage the site files" step copies. A new root file that
   visitors need goes into that `cp` line. Actions are pinned to commit hashes.
 - SEO work follows `docs/SEO-PLAN.md`; keep its status line current.
@@ -45,14 +52,14 @@ generated).
   homepage footer) — when changing that structure, update the existing pages too so they
   stay consistent, don't let them drift into different layouts.
 - **Homepage visibility follows status:** `Live` apps get a full row with a screenshot and a link,
-  in `projects.js` order (CzymTaniej second, Arcade last); every other status shows nothing. Every app that is not `Live` keeps its `apps/<slug>.html` with `<meta name="robots" content="noindex">`
+  in `projects.js` order (CzymTaniej second, audio guides third, Arcade last); every other status shows nothing. Every app that is not `Live` keeps its `apps/<slug>.html` with `<meta name="robots" content="noindex">`
   and is left out of `sitemap.xml`. Releasing an app means removing that tag and adding it back.
 - The design is a Hallmark redesign (Terminal theme, 2026-11-19): every colour and font goes
   through `tokens.css`; never a literal colour or `font-family` in `styles.css`. The run records sit
   in the git-ignored `.hallmark/`.
 - `styles.css`, `script.js`, `logo-glyphs.js` and `logo-art.js` are linked with a `?v=<date>` query (and `styles.css` imports `tokens.css`/`base.css` with the same one) because GitHub
   Pages lets browsers cache them for 10 minutes. Changing one of them bumps that date everywhere
-  it's linked (`index.html` and every `apps/*.html`), or visitors see the old version.
+  it's linked (both homepages, `404.html` and every page in `apps/` and `pl/apps/`), or visitors see the old version.
 - `styles.css` is shared by every page (homepage + all `apps/*.html`) — a class added for one page
   is available everywhere; check other pages aren't affected before renaming/removing a class.
 - Keep the project entries in `projects.js` in sync with what actually exists under `C:\Dev` —

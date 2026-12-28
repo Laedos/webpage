@@ -25,6 +25,8 @@ For each entry in `PROJECTS` (`projects.js`):
 - [ ] The detail page's title, tagline, overview, features, and "Built with" sections are accurate
       and not copy-pasted leftovers from whichever page it was cloned from.
 
+- [ ] The Polish page says the same as the English one, and the PL/EN link in the header switches between them.
+
 ## 3. Visual / cross-page checks
 
 - [ ] Homepage and every `apps/*.html` page share the same header/footer/nav look (via
