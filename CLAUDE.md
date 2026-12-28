@@ -33,8 +33,8 @@ generated). `pl/` is the Polish version: the homepage and the pages a visitor ca
   same commit. Pages of unreleased apps stay English only, with no language link; releasing an app
   means writing its Polish page and the `pl.blurb` in `projects.js` (the render tool fails without it).
   Each indexable pair links to the other with `hreflang` (`en`, `pl`, `x-default` = English) and both are in the sitemap.
-  Status labels: `Działa`, `W budowie`. Copy follows the polish-blog-post skill, first person singular,
-  worded so it doesn't give the owner a grammatical gender ("programuję", not a past-tense form).
+  Status labels: `Działa`, `W budowie`. Copy follows the polish-blog-post skill, first person singular
+  in masculine forms ("studiowałem").
 - The Pages workflow publishes only the files its "Stage the site files" step copies. A new root file that
   visitors need goes into that `cp` line. Actions are pinned to commit hashes.
 - SEO work follows `docs/SEO-PLAN.md`; keep its status line current.
